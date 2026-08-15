@@ -127,7 +127,7 @@ export interface UserProfile {
 export interface AnalyticsEvent {
   id?: string;
   restaurantId: string;
-  eventType: 'page_view' | 'menu_view' | 'menu_item_view' | 'whatsapp_click' | 'phone_click' | 'directions_click' | 'reservation_started' | 'reservation_submitted' | 'contact_submitted';
+  eventType: string;
   pagePath?: string;
   metadata?: Record<string, any>;
   timestamp: string;

@@ -25,7 +25,7 @@ export default function AboutSplitSection() {
             Aurelia Café is a warm, welcoming space where flavours meet feelings. We believe in simple ingredients, crafted with love.
           </p>
 
-          <p className="text-xs italic text-gold/90 font-serif text-base">
+          <p className="text-sm italic text-gold/90 font-serif">
             — The Aurelia Team
           </p>
 
@@ -33,7 +33,7 @@ export default function AboutSplitSection() {
             <Link
               href="/about"
               onClick={() => trackEvent('page_view', { source: 'about_story_cta' })}
-              className="px-7 py-3 text-xs font-semibold tracking-[0.2em] text-cream border border-gold/40 hover:border-gold hover:text-gold transition-all duration-300 rounded-sm uppercase flex items-center gap-2 group"
+              className="px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-cream border border-gold/40 hover:border-gold hover:text-gold transition-all duration-300 rounded-sm uppercase flex items-center gap-2 group"
             >
               OUR STORY
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -41,7 +41,7 @@ export default function AboutSplitSection() {
           </div>
         </div>
 
-        {/* Right Column Image & Circular Badge */}
+        {/* Right Column Image & Stamp Badge matching input_file_0.png */}
         <div className="lg:col-span-6 relative flex justify-center items-center">
           <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-gold/20 shadow-2xl group">
             <Image
@@ -54,11 +54,11 @@ export default function AboutSplitSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent" />
           </div>
 
-          {/* Circular Stamp Badge */}
-          <div className="badge-stamp -bottom-6 -right-2 sm:bottom-6 sm:-right-6 shadow-xl">
-            <Heart className="w-4 h-4 text-gold mb-1" />
-            <span>HAND MADE</span>
-            <span className="text-[8px] text-cream/70">WITH LOVE & CARE</span>
+          {/* Stamp Badge */}
+          <div className="badge-stamp -bottom-6 -right-2 sm:bottom-6 sm:-right-6 shadow-2xl z-20">
+            <Heart className="w-3.5 h-3.5 text-gold mb-0.5" />
+            <span className="font-bold">HAND MADE</span>
+            <span className="text-[7.5px] text-cream/70 mt-0.5">WITH LOVE & CARE</span>
           </div>
         </div>
       </div>

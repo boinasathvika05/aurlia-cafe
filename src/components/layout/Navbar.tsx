@@ -3,9 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, UtensilsCrossed } from 'lucide-react';
+import { Menu, X, Coffee } from 'lucide-react';
 import { RestaurantSettings } from '@/types';
-import { cn } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
 
 interface NavbarProps {
@@ -13,26 +12,17 @@ interface NavbarProps {
 }
 
 export default function Navbar({ settings }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  // Close mobile drawer on route change
-  useEffect(() => {
-    setIsMobileOpen(false);
-  }, [pathname]);
 
   const navLinks = [
     { name: 'HOME', href: '/' },
@@ -44,56 +34,50 @@ export default function Navbar({ settings }: NavbarProps) {
 
   return (
     <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 px-6 lg:px-16',
-        isScrolled
-          ? 'bg-espresso/90 backdrop-blur-md border-b border-gold/15 py-4 shadow-xl'
-          : 'bg-gradient-to-b from-espresso/80 via-espresso/40 to-transparent'
-      )}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'bg-espresso/95 backdrop-blur-md py-4 border-b border-gold/15 shadow-xl'
+          : 'bg-transparent py-6'
+      }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-espresso transition-all duration-300">
-            <UtensilsCrossed className="w-4 h-4" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-cream group-hover:text-gold transition-colors">
-              {settings.name || 'AURELIA CAFÉ'}
-            </span>
-          </div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-16 flex items-center justify-between">
+        {/* Brand Logo matching input_file_0.png */}
+        <Link href="/" className="flex flex-col items-center group">
+          <span className="font-serif text-2xl font-bold tracking-[0.2em] text-cream uppercase group-hover:text-gold transition-colors">
+            AURELIA
+          </span>
+          <span className="text-[9px] font-semibold tracking-[0.4em] text-gold uppercase -mt-1">
+            CAFÉ
+          </span>
         </Link>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        {/* Desktop Links matching input_file_0.png */}
+        <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.name}
                 href={link.href}
-                className={cn(
-                  'text-xs tracking-[0.2em] font-medium transition-all duration-300 relative py-1',
-                  isActive
-                    ? 'text-gold font-semibold'
-                    : 'text-cream/80 hover:text-cream'
-                )}
+                className={`text-xs font-semibold tracking-[0.2em] transition-colors relative py-1 uppercase ${
+                  isActive ? 'text-gold' : 'text-cream/90 hover:text-gold'
+                }`}
               >
                 {link.name}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-gold rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gold rounded-full" />
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Action Button */}
-        <div className="hidden sm:flex items-center gap-4">
+        {/* Action Button matching reference */}
+        <div className="hidden md:block">
           <Link
             href="/reserve"
-            onClick={() => trackEvent('reservation_started', { source: 'navbar' })}
-            className="px-5 py-2.5 text-xs font-semibold tracking-wider text-espresso bg-gold hover:bg-gold-light transition-all duration-300 rounded-sm shadow-md uppercase"
+            onClick={() => trackEvent('reservation_created', { source: 'navbar' })}
+            className="px-6 py-2.5 text-xs font-semibold tracking-[0.2em] text-espresso bg-gold hover:bg-gold-light transition-all duration-300 rounded-sm uppercase shadow-md shadow-gold/10"
           >
             RESERVE A TABLE
           </Link>
@@ -101,47 +85,34 @@ export default function Navbar({ settings }: NavbarProps) {
 
         {/* Mobile Hamburger Toggle */}
         <button
-          onClick={() => setIsMobileOpen(!isMobileOpen)}
-          className="md:hidden p-2 text-cream hover:text-gold transition-colors"
-          aria-label={isMobileOpen ? 'Close Menu' : 'Open Menu'}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden text-cream p-2 focus:outline-none"
+          aria-label="Toggle Mobile Menu"
         >
-          {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-6 h-6 text-gold" /> : <Menu className="w-6 h-6 text-cream" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
-      {isMobileOpen && (
-        <div className="md:hidden fixed inset-0 top-[70px] bg-espresso/98 backdrop-blur-xl z-40 flex flex-col justify-between p-8 border-t border-gold/10 animate-fade-in">
-          <div className="flex flex-col gap-6 pt-6">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    'text-lg tracking-[0.2em] font-serif font-medium py-2 border-b border-white/5 transition-colors',
-                    isActive ? 'text-gold pl-2' : 'text-cream/90 hover:text-gold'
-                  )}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-col gap-4 pb-8">
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-[72px] bg-espresso/98 backdrop-blur-xl z-40 p-8 flex flex-col items-center justify-center gap-8 animate-fadeIn">
+          {navLinks.map((link) => (
             <Link
-              href="/reserve"
-              onClick={() => trackEvent('reservation_started', { source: 'mobile_drawer' })}
-              className="w-full text-center py-3.5 text-xs font-semibold tracking-widest text-espresso bg-gold rounded-sm uppercase"
+              key={link.name}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-lg font-serif tracking-[0.2em] text-cream hover:text-gold uppercase"
             >
-              RESERVE A TABLE
+              {link.name}
             </Link>
-            <div className="text-center text-xs text-soft-beige/60 mt-4">
-              {settings.phone} • {settings.email}
-            </div>
-          </div>
+          ))}
+          <Link
+            href="/reserve"
+            onClick={() => setMobileMenuOpen(false)}
+            className="px-8 py-3 text-xs font-semibold tracking-[0.2em] text-espresso bg-gold hover:bg-gold-light transition-all rounded-sm uppercase mt-4"
+          >
+            RESERVE A TABLE
+          </Link>
         </div>
       )}
     </header>

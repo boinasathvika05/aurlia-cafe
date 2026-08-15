@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,6 +7,7 @@
 :root {
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-cursive: 'Italianno', cursive;
   --bg-espresso: #0D0B09;
   --bg-warm-black: #15120F;
   --bg-cream: #F4EFE6;
@@ -47,6 +48,10 @@ body {
   letter-spacing: -0.02em;
 }
 
+.font-cursive-quote {
+  font-family: var(--font-cursive);
+}
+
 .gold-gradient-text {
   background: linear-gradient(135deg, #F4EFE6 0%, #C99A5B 100%);
   -webkit-background-clip: text;
@@ -57,43 +62,36 @@ body {
   border-color: rgba(201, 154, 91, 0.3);
 }
 
-.gold-glow {
-  box-shadow: 0 0 25px rgba(201, 154, 91, 0.15);
-}
-
-/* Custom UI Elements */
+/* Stamp Badge matching input_file_0.png */
 .badge-stamp {
-  width: 110px;
-  height: 110px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
-  border: 1px dashed rgba(201, 154, 91, 0.6);
+  border: 1px dashed rgba(201, 154, 91, 0.7);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #C99A5B;
-  background: rgba(13, 11, 9, 0.85);
+  background: rgba(13, 11, 9, 0.88);
   backdrop-filter: blur(8px);
-  position: absolute;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
-/* Light/Dark Contrast Utilities */
-.cream-theme {
-  background-color: #F4EFE6;
-  color: #15120F;
-}
-
-.dark-theme {
-  background-color: #0D0B09;
-  color: #F4EFE6;
+/* Dotted Leader Line for Menu List */
+.dotted-leader {
+  flex-grow: 1;
+  border-bottom: 1px dotted rgba(201, 154, 91, 0.4);
+  margin: 0 12px;
+  align-self: baseline;
 }
 
 /* Lightbox Modal Backdrop */
 .lightbox-backdrop {
-  background: rgba(10, 8, 6, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(8, 6, 5, 0.94);
+  backdrop-filter: blur(14px);
 }
