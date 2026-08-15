@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --bg-espresso: #0D0B09;
+  --bg-warm-black: #15120F;
+  --bg-cream: #F4EFE6;
+  --color-gold: #C99A5B;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-espresso);
+  color: #F4EFE6;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0B09;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A241E;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C99A5B;
+}
+
+/* Typography Helpers */
+.font-serif-headline {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F4EFE6 0%, #C99A5B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border {
+  border-color: rgba(201, 154, 91, 0.3);
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(201, 154, 91, 0.15);
+}
+
+/* Custom UI Elements */
+.badge-stamp {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 154, 91, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #C99A5B;
+  background: rgba(13, 11, 9, 0.85);
+  backdrop-filter: blur(8px);
+  position: absolute;
+}
+
+/* Light/Dark Contrast Utilities */
+.cream-theme {
+  background-color: #F4EFE6;
+  color: #15120F;
+}
+
+.dark-theme {
+  background-color: #0D0B09;
+  color: #F4EFE6;
+}
+
+/* Lightbox Modal Backdrop */
+.lightbox-backdrop {
+  background: rgba(10, 8, 6, 0.92);
+  backdrop-filter: blur(12px);
+}

@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isRestaurantAdmin(restaurantId) {
+      return isAuthenticated() && (
+        getUserData().restaurantId == restaurantId || 
+        getUserData().role == 'super_admin'
+      );
+    }
+
+    // Public restaurant settings, menu items, categories, gallery, reviews
+    match /restaurants/{restaurantId} {
+      allow read: if true;
+      allow write: if isRestaurantAdmin(restaurantId);
+
+      match /settings/{settingId} {
+        allow read: if true;
+        allow write: if isRestaurantAdmin(restaurantId);
+      }
+
+      match /categories/{categoryId} {
+        allow read: if true;
+        allow write: if isRestaurantAdmin(restaurantId);
+      }
+
+      match /menuItems/{menuItemId} {
+        allow read: if true;
+        allow write: if isRestaurantAdmin(restaurantId);
+      }
+
+      match /gallery/{imageId} {
+        allow read: if true;
+        allow write: if isRestaurantAdmin(restaurantId);
+      }
+
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow write: if isRestaurantAdmin(restaurantId);
+      }
+
+      // Customer submissions: public write, admin read/update/delete
+      match /reservations/{reservationId} {
+        allow create: if true;
+        allow read, update, delete: if isRestaurantAdmin(restaurantId);
+      }
+
+      match /messages/{messageId} {
+        allow create: if true;
+        allow read, update, delete: if isRestaurantAdmin(restaurantId);
+      }
+
+      // Analytics events: public create (for privacy tracking), admin read
+      match /analytics/{eventId} {
+        allow create: if true;
+        allow read: if isRestaurantAdmin(restaurantId);
+      }
+    }
+
+    // User Profile Documents
+    match /users/{userId} {
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+    }
+  }
+}
